@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the landing page assembled in `src/routes/index.tsx` with focused scene components under `src/components/landing/`; this keeps the long story maintainable without fragmenting its single-page flow.
