@@ -5,7 +5,7 @@ import { WorkspaceWindow, type WorkspaceView } from "@/components/landing/worksp
 
 type StoryView = Extract<WorkspaceView, "problem" | "outputs" | "steps" | "safe">;
 
-export function ProductStory({ motionOn }: { motionOn: boolean }) {
+export function ProductStory({ motionOn, hasScrolled }: { motionOn: boolean; hasScrolled: boolean }) {
   const storyRef = useRef<HTMLElement | null>(null);
   const [activeView, setActiveView] = useState<StoryView>("problem");
 
@@ -96,7 +96,12 @@ export function ProductStory({ motionOn }: { motionOn: boolean }) {
 
         <div className="story-stage" aria-label="Workspace preview that follows the story">
           <div className="stage-caption"><Clock3 aria-hidden="true" /><span>{activeView === "outputs" ? "ONE REQUEST · THREE FILES" : activeView === "safe" ? "YOUR FILE · YOUR DECISION" : activeView === "steps" ? "A SIMPLE REVIEW FLOW" : "A WEEK, READY TO TEACH"}</span></div>
-          <WorkspaceWindow view={activeView} traveling />
+          <WorkspaceWindow
+            view={activeView}
+            traveling
+            motionEnabled={motionOn && hasScrolled}
+            hasScrolled={hasScrolled}
+          />
           <p className="stage-note"><FileText aria-hidden="true" /> Preview the finished work before you decide.</p>
         </div>
       </div>

@@ -106,7 +106,7 @@ function Index() {
         </section>
 
         <CompatibilityStrip />
-        <ProductStory motionOn={motionOn} />
+        <ProductStory motionOn={motionOn} hasScrolled={hasScrolled} />
         <HoursEstimator />
         <FaqSection />
         <FinalScene />

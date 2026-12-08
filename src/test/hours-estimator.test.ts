@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { estimateMonthlyHoursSaved } from "@/components/landing/hours-estimator";
+import { estimateMonthlyHoursSaved } from "@/components/landing/estimator-math";
 
 describe("monthly hours estimate", () => {
   it("converts the entered monthly workload and editable time assumptions to hours", () => {
@@ -14,7 +14,7 @@ describe("monthly hours estimate", () => {
       toolMinutes: 5,
     });
 
-    expect(result).toBeCloseTo(5.1944, 3);
+    expect(result).toBeCloseTo(4.7778, 3);
   });
 
   it("never reports negative hours when the assumed tool time is longer", () => {

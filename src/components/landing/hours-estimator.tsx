@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { estimatorDefaults, estimateMonthlyHoursSaved, type EstimatorValues } from "@/components/landing/hours-estimator";
+import { estimatorDefaults, estimateMonthlyHoursSaved, type EstimatorValues } from "@/components/landing/estimator-math";
 
 type NumericField = keyof EstimatorValues;
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, FileText, MessageSquareText, Presentation, Sparkles, Table2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ type WorkspaceWindowProps = {
   view: WorkspaceView;
   compact?: boolean;
   traveling?: boolean;
+  motionEnabled?: boolean;
+  hasScrolled?: boolean;
 };
 
 const viewTitles: Record<WorkspaceView, string> = {
@@ -19,8 +21,34 @@ const viewTitles: Record<WorkspaceView, string> = {
   safe: "Preview · duplicate copy",
 };
 
-export function WorkspaceWindow({ view, compact = false, traveling = false }: WorkspaceWindowProps) {
+export function WorkspaceWindow({
+  view,
+  compact = false,
+  traveling = false,
+  motionEnabled = true,
+  hasScrolled = false,
+}: WorkspaceWindowProps) {
   const [reviewChoice, setReviewChoice] = useState<"approved" | "rejected" | null>(null);
+  const [assemblyStep, setAssemblyStep] = useState(0);
+
+  useEffect(() => {
+    if (view !== "outputs" || !traveling) {
+      setAssemblyStep(view === "outputs" ? 3 : 0);
+      return;
+    }
+    if (!motionEnabled || !hasScrolled) {
+      setAssemblyStep(3);
+      return;
+    }
+
+    setAssemblyStep(0);
+    const timers: number[] = [
+      window.setTimeout(() => setAssemblyStep(1), 450),
+      window.setTimeout(() => setAssemblyStep(2), 950),
+      window.setTimeout(() => setAssemblyStep(3), 1450),
+    ];
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [hasScrolled, motionEnabled, traveling, view]);
 
   return (
     <div
@@ -63,7 +91,7 @@ export function WorkspaceWindow({ view, compact = false, traveling = false }: Wo
             <span className="editor-share-label">Saved to Drive</span>
           </div>
           <div className="editor-paper">
-            {view === "outputs" ? <DeliverableBoard /> : null}
+            {view === "outputs" ? <DeliverableBoard revealStep={traveling ? assemblyStep : 3} /> : null}
             {view === "steps" ? <WorkflowBoard /> : null}
             {view === "safe" ? <SafePreview reviewChoice={reviewChoice} onReviewChoice={setReviewChoice} /> : null}
             {view === "hero" || view === "problem" ? <LessonDocument /> : null}
@@ -130,17 +158,17 @@ function LessonDocument() {
   );
 }
 
-function DeliverableBoard() {
+function DeliverableBoard({ revealStep }: { revealStep: number }) {
   return (
-    <div className="deliverable-board" aria-label="Three coordinated classroom files">
-      <article className="deliverable-card deliverable-card--doc">
+    <div className="deliverable-board" data-step={revealStep} aria-label="Three coordinated classroom files">
+      <article className="deliverable-card deliverable-card--doc" data-order="1">
         <div className="deliverable-topline"><FileText aria-hidden="true" /><span>DOC</span><span className="deliverable-check"><Check aria-hidden="true" /></span></div>
         <p className="deliverable-label">WEEKLY PLAN</p>
         <h3>Energy<br />in Motion</h3>
         <p className="deliverable-copy">A clear week of observing, testing and explaining.</p>
         <div className="doc-preview-lines"><i /><i /><i /><i /></div>
       </article>
-      <article className="deliverable-card deliverable-card--sheet">
+      <article className="deliverable-card deliverable-card--sheet" data-order="2">
         <div className="deliverable-topline"><Table2 aria-hidden="true" /><span>SHEET</span><span className="deliverable-check"><Check aria-hidden="true" /></span></div>
         <p className="deliverable-label">CLASS MARKS · T2</p>
         <h3>Science<br />check-in</h3>
@@ -151,7 +179,7 @@ function DeliverableBoard() {
           <div className="chart-labels"><span>Observe</span><span>Explain</span><span>Model</span><span>Apply</span></div>
         </div>
       </article>
-      <article className="deliverable-card deliverable-card--slides">
+      <article className="deliverable-card deliverable-card--slides" data-order="3">
         <div className="deliverable-topline"><Presentation aria-hidden="true" /><span>SLIDES</span><span className="deliverable-check"><Check aria-hidden="true" /></span></div>
         <div className="slide-cover">
           <p>GRADE 7 · SCIENCE</p>

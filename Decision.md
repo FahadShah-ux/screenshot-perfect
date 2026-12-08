@@ -11,3 +11,11 @@
 [2026-12-06 06:28] Responsive layout — use a sticky traveling workspace on desktop and separate inline scene cards below 768px; alternative was shrinking the desktop composition. The brief explicitly calls for independent mobile composition.
 
 [2026-12-06 06:28] Visual system — use the specified cloud-white, sky-blue, navy, and CTA-only orange palette with semantic OKLCH tokens; alternatives were adding extra hues or styling colors directly in components. The brief gives a strict 60/30/10 palette and the project requires semantic tokens.
+
+[2026-12-08 14:42] Estimator starting point — use editable defaults of 4 lesson plans/week, 2 marks sheets/month, 4 slide decks/month; typical times 40/55/90 minutes; and a clearly labeled 4-minute tool-time assumption. Alternatives were blank fields or a fixed public savings claim. These are sample inputs only and all remain editable.
+
+[2026-12-08 14:42] Primary-action destination — point every “Try it free” button to the local estimator section instead of a sign-up flow. The brief allows a hash destination and asks for no external service calls; the estimator is the available free sample.
+
+[2026-12-08 14:42] Preview controls — Approve and Reject change only the local sample status, not a real Drive file. A connected account and real file workflow were explicitly outside this landing-page request.
+
+[2026-12-08 14:42] Three-file moment — after the visitor scrolls into the peak scene, reveal the Doc, Sheet, then Slides card in sequence; show all outputs immediately when motion is disabled or not yet started. This follows the requested assembly moment without moving multiple cards at once.
