@@ -195,7 +195,7 @@
 .hero-section {
   position: relative;
   isolation: isolate;
-  min-height: 780px;
+  min-height: 700px;
   overflow: hidden;
   background: var(--background);
 }
@@ -227,9 +227,9 @@
 
 .hero-inner {
   position: relative;
-  min-height: 780px;
-  padding-top: 58px;
-  padding-bottom: 50px;
+  min-height: 700px;
+  padding-top: 46px;
+  padding-bottom: 20px;
 }
 
 .hero-word {
@@ -284,7 +284,7 @@
   position: relative;
   z-index: 2;
   width: 94%;
-  margin: 26px auto 0;
+  margin: 22px auto 0;
 }
 
 .compatibility-strip {
@@ -1720,6 +1720,7 @@
 
   .nav-links {
     grid-column: 1 / -1;
+    grid-row: 2;
     justify-content: space-between;
     gap: 14px;
     border-top: 1px solid var(--border);
@@ -1730,14 +1731,19 @@
     font-size: 12px;
   }
 
+  .nav-cta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .hero-section,
   .hero-inner {
     min-height: 0;
   }
 
   .hero-inner {
-    padding-top: 40px;
-    padding-bottom: 35px;
+    padding-top: 30px;
+    padding-bottom: 20px;
   }
 
   .hero-word {
@@ -1765,7 +1771,7 @@
 
   .hero-window {
     width: 100%;
-    margin-top: 31px;
+    margin-top: 20px;
   }
 
   .compatibility-inner {
@@ -1810,6 +1816,30 @@
 
   .workspace-window--compact .workspace-titlebar {
     min-height: 36px;
+  }
+
+  .workspace-window--hero .workspace-titlebar {
+    min-height: 36px;
+  }
+
+  .workspace-window--hero .workspace-content {
+    display: block;
+    min-height: 0;
+  }
+
+  .workspace-window--hero .workspace-files,
+  .workspace-window--hero .workspace-assistant {
+    display: none;
+  }
+
+  .workspace-window--hero .editor-paper {
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .workspace-window--hero .lesson-document {
+    min-height: 0;
+    padding: 14px;
   }
 
   .workspace-window--compact .lesson-document {

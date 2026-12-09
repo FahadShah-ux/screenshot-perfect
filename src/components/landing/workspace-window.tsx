@@ -52,7 +52,7 @@ export function WorkspaceWindow({
 
   return (
     <div
-      className={`workspace-window${compact ? " workspace-window--compact" : ""}${traveling ? " workspace-window--traveling" : ""}`}
+      className={`workspace-window workspace-window--${view}${compact ? " workspace-window--compact" : ""}${traveling ? " workspace-window--traveling" : ""}`}
       data-view={view}
       role="region"
       aria-label="Teacher Workspace product preview"
@@ -232,7 +232,7 @@ function SafePreview({
         <Button variant="default" size="sm" onClick={() => onReviewChoice("approved")}>Approve preview</Button>
       </div>
       <p className="review-status" aria-live="polite">
-        {reviewChoice === "approved" ? "Preview approved. The original remains untouched until approval." : null}
+        {reviewChoice === "approved" ? "Preview approved in this sample. Your file changes only after approval." : null}
         {reviewChoice === "rejected" ? "Preview rejected. Your original stays untouched." : null}
         {reviewChoice === null ? "Review the duplicate before deciding." : null}
       </p>

@@ -93,7 +93,7 @@ function Index() {
               <p className="eyebrow">A little more time for teaching</p>
               <h1 id="hero-heading">Teachers, get a polished lesson plan, sheet or deck from one request.</h1>
               <p className="hero-description">
-                Describe what you need in plain language. Get a classroom-ready file, styled and ready to make your own.
+                Give one plain-language request and get a finished, styled document, sheet or deck—so more hours of your week stay yours.
               </p>
               <Button asChild variant="cta" size="cta">
                 <a href="#estimator">Try it free</a>
